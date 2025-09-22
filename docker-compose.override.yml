@@ -36,8 +36,8 @@ services:
       - "8082:8081"
     environment:
       ME_CONFIG_MONGODB_URL: "mongodb://mongo:27017/mydb"
-      ME_CONFIG_BASICAUTH_USERNAME: "admin"
-      ME_CONFIG_BASICAUTH_PASSWORD: "pass123"
+      ME_CONFIG_BASICAUTH_USERNAME: admin
+      ME_CONFIG_BASICAUTH_PASSWORD: ${MONGO_EXPRESS_PASSWORD}
     depends_on:
       - mongo
     # networks:
