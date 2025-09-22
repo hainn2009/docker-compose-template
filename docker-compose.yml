@@ -1,0 +1,25 @@
+services:
+  mongo:
+    image: mongo:6.0
+    # restart: always
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo_data_prod:/data/db
+
+  server:
+    build:
+      context: ./server
+      target: prod
+    image: docker-compose-template:latest
+    environment:
+      NODE_ENV: production
+      MONGO_URI: "mongodb://mongo:27017/mydb"
+    ports:
+      - "${SERVER_PORT}:3000"
+    # command: npm start # override the command in dockerfile
+    depends_on:
+      - mongo
+
+volumes:
+  mongo_data_prod:

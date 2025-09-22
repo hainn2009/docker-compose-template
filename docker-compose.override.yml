@@ -1,0 +1,51 @@
+services:
+  server:
+    build:
+      context: ./server
+      target: dev
+    image: docker-compose-template:dev
+    volumes:
+      - ./server/src:/usr/src/app/src
+    ports:
+      - "${SERVER_PORT}:3000"
+      - "9229:9229"
+    environment:
+      NODE_ENV: development
+      MONGO_URI: "mongodb://mongo:27017/mydb"
+      EXPRESS_SECRET: "supersecret"
+    # command: nodemon src/index.js only use if need to override command in dockerfile
+    depends_on:
+      - mongo
+    # networks:
+    #   - app-network
+
+  mongo:
+    image: mongo:6.0
+    # restart: always
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo_data_dev:/data/db
+    # networks:
+    #   - app-network
+
+  mongo-express:
+    image: mongo-express:1.0.0-20
+    # restart: always
+    ports:
+      - "8082:8081"
+    environment:
+      ME_CONFIG_MONGODB_URL: "mongodb://mongo:27017/mydb"
+      ME_CONFIG_BASICAUTH_USERNAME: "admin"
+      ME_CONFIG_BASICAUTH_PASSWORD: "pass123"
+    depends_on:
+      - mongo
+    # networks:
+    #   - app-network
+
+volumes:
+  mongo_data_dev:
+
+# don't need because using default network
+# networks:
+#   app-network:
